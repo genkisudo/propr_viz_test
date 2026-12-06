@@ -8,7 +8,9 @@
 .w3d-top a, .w3d-top * { pointer-events: auto; }
 .w3d-back { color: var(--text-secondary); font-size: 13px; text-decoration: none; }
 .w3d-back:hover { color: var(--accent); }
-.w3d-top h1 { font-family: 'Space Grotesk', sans-serif; font-size: 30px; margin: 10px 0 6px; letter-spacing: -.01em; }
+.w3d-top h1 { font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; margin: 10px 0 2px; letter-spacing: -.02em; line-height: 1.05;
+    background: linear-gradient(90deg, #e9ebef 0%, #97fce4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.w3d-kicker { color: var(--accent); font: 600 13px 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
 .w3d-sub { color: var(--text-secondary); font-size: 14px; line-height: 1.5; margin: 0; }
 
 .w3d-hud { position: absolute; top: 22px; right: 28px; text-align: right; pointer-events: none; }
@@ -41,7 +43,7 @@
 
 @media (max-width: 720px) {
     .w3d-top { left: 16px; right: 16px; max-width: none; }
-    .w3d-top h1 { font-size: 22px; }
+    .w3d-top h1 { font-size: 30px; }
     .w3d-sub { display: none; }
     .w3d-hud { top: auto; bottom: 108px; left: 16px; right: 16px; text-align: left; }
     .w3d-clock { font-size: 13px; }

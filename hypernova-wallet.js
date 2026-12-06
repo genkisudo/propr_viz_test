@@ -60,29 +60,30 @@
 
     const LIGHT = [-0.4, 0.85, -0.35];
     const FACES = [ // corner indexes, outward normal
-        [[4, 5, 6, 7], [0, 1, 0]], [[0, 3, 2, 1], [0, -1, 0]],
-        [[0, 1, 5, 4], [0, 0, -1]], [[2, 3, 7, 6], [0, 0, 1]],
-        [[1, 2, 6, 5], [1, 0, 0]], [[3, 0, 4, 7], [-1, 0, 0]],
+        // [corners], normal, [top-left, top-right, bottom-left] for drawing a label on the face
+        [[4, 5, 6, 7], [0, 1, 0], [7, 6, 4]], [[0, 3, 2, 1], [0, -1, 0], null],
+        [[0, 1, 5, 4], [0, 0, -1], [4, 5, 0]], [[2, 3, 7, 6], [0, 0, 1], [6, 7, 2]],
+        [[1, 2, 6, 5], [1, 0, 0], [5, 6, 1]], [[3, 0, 4, 7], [-1, 0, 0], [7, 4, 3]],
     ];
     const rotY = (v, a) => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
 
     // Push a cube's visible faces to the draw list. (x,y,z) is the bottom centre.
     const polys = [];
-    const cube = (x, y, z, s, spin, rgb, alpha, glow) => {
+    const cube = (x, y, z, s, spin, rgb, alpha, glow, vault = null) => {
         const h = s / 2, pts = [];
         for (const [dx, dy, dz] of [[-h, 0, -h], [h, 0, -h], [h, 0, h], [-h, 0, h], [-h, s, -h], [h, s, -h], [h, s, h], [-h, s, h]]) {
             const v = rotY([dx, dy, dz], spin);
             pts.push(cam(x + v[0], y + v[1], z + v[2]));
         }
         const centre = cam(x, y + h, z);
-        for (const [idx, n0] of FACES) {
+        for (const [idx, n0, lab] of FACES) {
             const n = rotY(n0, spin);
             const nc = cam(n[0] + x, n[1] + y + h, n[2] + z); // normal tip, in camera space
             const nx = nc[0] - centre[0], ny = nc[1] - centre[1], nz = nc[2] - centre[2];
             const fc = idx.reduce((a, i) => [a[0] + pts[i][0] / 4, a[1] + pts[i][1] / 4, a[2] + pts[i][2] / 4], [0, 0, 0]);
             if (nx * -fc[0] + ny * -fc[1] + nz * -fc[2] <= 0) continue; // faces away from the camera
             const lit = 0.42 + 0.58 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
-            polys.push({ d: fc[2], p: idx.map((i) => proj(pts[i])), rgb, lit, alpha, glow });
+            polys.push({ d: fc[2], p: idx.map((i) => proj(pts[i])), rgb, lit, alpha, glow, vault, lab: vault && lab ? lab.map((i) => proj(pts[i])) : null });
         }
     };
 
@@ -124,6 +125,7 @@
         floor();
         polys.length = 0;
 
+        const bob = 0.18 * Math.sin(now / 900);
         let paid = 0, count = 0, pulse = 0;
         const seen = new Set(), stacks = new Map();
         for (let i = 0; i < ev.length; i++) {
@@ -139,7 +141,7 @@
             paid += e.amt; count++; seen.add(e.r);
             pulse = Math.max(pulse, 1 - age / (0.35 * RATE));
             if (u < 1) {
-                const k = ease(u), sx = 0, sy0 = 2.4;
+                const k = ease(u), sx = 0, sy0 = bob + 2.6;
                 const x = sx + (e.x - sx) * k, z = e.z * k;
                 const y = sy0 + (e.y - sy0) * k + Math.sin(Math.PI * k) * (3 + Math.hypot(e.x, e.z) * 0.25);
                 cube(x, y, z, e.s, (1 - k) * 8, i === maxI ? MINT_HI : MINT, 1, true);
@@ -150,8 +152,10 @@
         }
 
         // The vault: a dark glassy block with a mint rim that flashes on each payout.
-        const rim = [VAULT[0] + (MINT[0] - VAULT[0]) * pulse * 0.6, VAULT[1] + (MINT[1] - VAULT[1]) * pulse * 0.6, VAULT[2] + (MINT[2] - VAULT[2]) * pulse * 0.6];
-        cube(0, 0, 0, 2.4, Math.PI / 4, rim, 1, false);
+        // The vault: a slowly turning, floating glass block with glowing mint edges and a "$" on every face.
+        // Its body and edges flash brighter on each payout.
+        const rim = VAULT.map((c, j) => c + (MINT[j] - c) * pulse * 0.45);
+        cube(0, bob + 0.2, 0, 2.4, Math.PI / 4 + now * 0.00022, rim, 0.94, false, { pulse });
 
 
         polys.sort((a, b) => b.d - a.d);
@@ -165,17 +169,39 @@
             if (q.glow) { ctx.shadowColor = `rgba(${r},${g},${b},0.7)`; ctx.shadowBlur = 14; }
             ctx.fill();
             ctx.shadowBlur = 0;
-            ctx.strokeStyle = `rgba(${Math.min(255, r + 60)},${Math.min(255, g + 40)},${Math.min(255, b + 40)},0.35)`;
-            ctx.lineWidth = 0.6; ctx.stroke();
+            if (q.vault) {
+                // bright edges
+                ctx.globalAlpha = 1;
+                ctx.shadowColor = 'rgba(151,252,228,0.9)'; ctx.shadowBlur = 10 + 14 * q.vault.pulse;
+                ctx.strokeStyle = `rgba(151,252,228,${0.75 + 0.25 * q.vault.pulse})`;
+                ctx.lineWidth = 1.6; ctx.stroke();
+                ctx.shadowBlur = 0;
+                if (q.lab) {
+                    // "$" mapped onto the face: unit square (0..100) -> face parallelogram
+                    const [a, b2, c] = q.lab;
+                    ctx.save();
+                    ctx.setTransform(dpr * (b2[0] - a[0]) / 100, dpr * (b2[1] - a[1]) / 100, dpr * (c[0] - a[0]) / 100, dpr * (c[1] - a[1]) / 100, dpr * a[0], dpr * a[1]);
+                    ctx.font = '700 74px "Space Grotesk", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.shadowColor = 'rgba(151,252,228,0.95)'; ctx.shadowBlur = 8 + 12 * q.vault.pulse;
+                    ctx.fillStyle = `rgba(151,252,228,${(0.55 + 0.45 * q.lit) * (0.8 + 0.2 * q.vault.pulse)})`;
+                    ctx.fillText('$', 50, 54);
+                    ctx.restore();
+                }
+            } else {
+                ctx.strokeStyle = `rgba(${Math.min(255, r + 60)},${Math.min(255, g + 40)},${Math.min(255, b + 40)},0.35)`;
+                ctx.lineWidth = 0.6; ctx.stroke();
+            }
         }
         ctx.globalAlpha = 1;
 
         // Vault label
-        const lp = proj(cam(0, 5.2, 0));
-        ctx.font = '600 12px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(233,235,239,0.9)'; ctx.fillText('PAYOUT VAULT', lp[0], lp[1]);
+        const lp = proj(cam(0, 5.4 + bob, 0));
+        ctx.fillStyle = 'rgba(10,15,14,0.82)'; ctx.strokeStyle = 'rgba(103,210,180,0.35)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(lp[0] - 118, lp[1] - 19, 236, 44, 10); ctx.fill(); ctx.stroke();
+        ctx.font = '700 15px "Space Grotesk", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = 'rgba(233,235,239,0.95)'; ctx.fillText('HYPERNOVA', lp[0], lp[1]);
         ctx.font = '11px Inter, sans-serif'; ctx.fillStyle = 'rgba(154,161,173,0.9)';
-        ctx.fillText(`${D.vault.slice(0, 6)}…${D.vault.slice(-4)} · Arbitrum`, lp[0], lp[1] + 15);
+        ctx.fillText(`Payout vault · ${D.vault.slice(0, 6)}…${D.vault.slice(-4)} · Arbitrum`, lp[0], lp[1] + 16);
 
         // Label the largest payout once it has landed.
         const m = ev[maxI];
