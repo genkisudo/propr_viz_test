@@ -1285,7 +1285,9 @@ const firmHypernovaWalletBlock = () => {
         + `<path d="${path1}L${W} ${H}L0 ${H}Z" fill="url(#hw-g-cum)"/><path class="hw-line" d="${path1}"/></svg>`;
 
     // 2. Every payout in the last 30 complete-or-current days: x = time, y = size (log), one dot each.
-    const pays = w.recent.filter((r) => r.kind === 'payout' && r.amount > 0).sort((a, b) => a.ts - b.ts);
+    // Same rolling 30-day window as payouts.json, so counts match the firm-stats line above.
+    const since = Date.parse(payouts?.generatedAt ?? w.lastSuccessAt) / 1000 - 30 * 86400;
+    const pays = w.recent.filter((r) => r.kind === 'payout' && r.amount > 0 && r.ts >= since).sort((a, b) => a.ts - b.ts);
     if (!pays.length) return '';
     const refills = w.recent.filter((r) => r.kind === 'internalIn');
     const s0 = pays[0].ts, s1 = pays[pays.length - 1].ts || s0 + 1;
