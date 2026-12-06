@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hypernova Payout Vault in 3D | OnchainProps</title>
+    <meta name="description"
+        content="Watch 30 days of Hypernova trader payouts leave its Arbitrum payout vault, one cube per onchain transfer.">
+    <link rel="canonical" href="https://onchainprops.xyz/hypernova-wallet.html">
+    <meta name="robots" content="index, follow">
+
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'none';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src https://fonts.gstatic.com;
+        img-src 'self' data:;
+        object-src 'none';
+        base-uri 'self';
+        upgrade-insecure-requests;
+    ">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#14161b">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hypernova-wallet.css">
+</head>
+
+<body class="w3d-body">
+    <div class="w3d-stage">
+        <canvas id="w3d-canvas" aria-label="3D animation of payouts leaving the Hypernova payout vault"></canvas>
+
+        <header class="w3d-top">
+            <a class="w3d-back" href="firms/hypernova.html">← Hypernova review</a>
+            <h1>Hypernova payout vault</h1>
+            <p class="w3d-sub">Every trader payout from the past 30 days, replayed. Each cube is one transfer, sized by amount. Wallets that get paid again grow taller stacks.</p>
+        </header>
+
+        <div class="w3d-hud" aria-live="off">
+            <div class="w3d-clock" id="w3d-clock">-</div>
+            <div class="w3d-stats">
+                <div><span id="w3d-paid">$0</span><small>paid so far</small></div>
+                <div><span id="w3d-count">0</span><small>payouts</small></div>
+                <div><span id="w3d-wallets">0</span><small>wallets</small></div>
+            </div>
+        </div>
+
+        <div class="w3d-legend">
+            <span><i class="w3d-sw w3d-sw-pay"></i>Payout to a trader</span>
+            <span><i class="w3d-sw w3d-sw-in"></i>Reserve top-up into the vault</span>
+            <span class="w3d-hint">Drag to orbit · scroll to zoom · hover a stack</span>
+        </div>
+
+        <div class="w3d-controls">
+            <button id="w3d-play" type="button" aria-label="Pause">❚❚</button>
+            <input id="w3d-scrub" type="range" min="0" max="1000" value="0" aria-label="Replay position">
+            <div class="w3d-speed" role="group" aria-label="Replay speed">
+                <button type="button" data-speed="0.5">½×</button>
+                <button type="button" data-speed="1" class="on">1×</button>
+                <button type="button" data-speed="4">4×</button>
+            </div>
+        </div>
+
+        <div class="w3d-tip" id="w3d-tip" hidden></div>
+        <p class="w3d-src" id="w3d-src"></p>
+    </div>
+
+    <noscript><p class="w3d-noscript">This page needs JavaScript to draw the 3D replay.</p></noscript>
+    <script src="hypernova-wallet-data.js"></script>
+    <script src="hypernova-wallet.js"></script>
+</body>
+
+</html>

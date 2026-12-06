@@ -1,0 +1,57 @@
+/* Hypernova payout vault 3D page. Colours come from style.css (--accent etc). */
+.w3d-body { margin: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, #12241f 0%, #0d1513 45%, #0a0f0e 100%); }
+.w3d-stage { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 60%, #12241f 0%, #0d1513 45%, #0a0f0e 100%); font-family: Inter, system-ui, sans-serif; color: var(--text-primary); }
+#w3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#w3d-canvas:active { cursor: grabbing; }
+
+.w3d-top { position: absolute; top: 22px; left: 28px; max-width: 420px; pointer-events: none; }
+.w3d-top a, .w3d-top * { pointer-events: auto; }
+.w3d-back { color: var(--text-secondary); font-size: 13px; text-decoration: none; }
+.w3d-back:hover { color: var(--accent); }
+.w3d-top h1 { font-family: 'Space Grotesk', sans-serif; font-size: 30px; margin: 10px 0 6px; letter-spacing: -.01em; }
+.w3d-sub { color: var(--text-secondary); font-size: 14px; line-height: 1.5; margin: 0; }
+
+.w3d-hud { position: absolute; top: 22px; right: 28px; text-align: right; pointer-events: none; }
+.w3d-clock { font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: var(--accent); letter-spacing: .04em; }
+.w3d-stats { display: flex; gap: 26px; margin-top: 10px; }
+.w3d-stats span { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.w3d-stats small { color: var(--text-faint); font-size: 12px; }
+
+.w3d-legend { position: absolute; left: 28px; bottom: 78px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
+.w3d-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.w3d-sw-pay { background: var(--accent); }
+.w3d-sw-in { background: #8fb4ff; }
+.w3d-hint { color: var(--text-faint); }
+
+.w3d-controls { position: absolute; left: 28px; right: 28px; bottom: 24px; display: flex; align-items: center; gap: 14px;
+    background: rgba(25, 28, 34, .72); border: 1px solid var(--border-color); border-radius: var(--radius-pill); padding: 8px 12px; backdrop-filter: blur(8px); }
+.w3d-controls button { background: none; border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: var(--radius-pill);
+    font: 600 12px Inter, sans-serif; padding: 6px 11px; cursor: pointer; }
+.w3d-controls button:hover, .w3d-controls button.on { border-color: var(--accent-line); color: var(--accent); background: var(--accent-soft); }
+#w3d-play { width: 36px; padding: 6px 0; }
+#w3d-scrub { flex: 1; accent-color: var(--accent); }
+.w3d-speed { display: flex; gap: 6px; }
+
+.w3d-tip { position: absolute; pointer-events: none; background: rgba(20, 22, 27, .94); border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12px; line-height: 1.5; transform: translate(-50%, calc(-100% - 14px)); white-space: nowrap; }
+.w3d-tip b { color: var(--accent); font-weight: 600; }
+.w3d-src { position: absolute; right: 28px; bottom: 78px; margin: 0; font-size: 11px; color: var(--text-faint); }
+.w3d-src a { color: var(--text-secondary); }
+.w3d-noscript { padding: 40px; color: var(--text-secondary); }
+
+@media (max-width: 720px) {
+    .w3d-top { left: 16px; right: 16px; max-width: none; }
+    .w3d-top h1 { font-size: 22px; }
+    .w3d-sub { display: none; }
+    .w3d-hud { top: auto; bottom: 108px; left: 16px; right: 16px; text-align: left; }
+    .w3d-clock { font-size: 13px; }
+    #w3d-scrub { min-width: 0; flex: 1 1 0; width: 0; }
+    .w3d-speed button[data-speed="0.5"] { display: none; }
+    .w3d-controls { gap: 8px; }
+    .w3d-controls button { padding: 6px 8px; }
+    .w3d-stats { gap: 16px; }
+    .w3d-stats span { font-size: 18px; }
+    .w3d-legend { left: 16px; bottom: 70px; gap: 10px; font-size: 11px; }
+    .w3d-hint, .w3d-src { display: none; }
+    .w3d-controls { left: 12px; right: 12px; bottom: 14px; }
+}
