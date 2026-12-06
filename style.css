@@ -2780,3 +2780,20 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* Hypernova payout vault (GEN block firm-hypernova-wallet) */
+.hw-block { margin-top: 1rem; }
+.hw-title { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--text-secondary); }
+.hw-title strong, .hw-note strong { color: var(--text-primary); font-weight: 600; }
+.hw-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.hw-heat { max-width: 520px; }
+.hw-line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.hw-grid { stroke: var(--border-color); stroke-width: 1; }
+.hw-tick { fill: var(--text-secondary); font-size: 10px; }
+.hw-median { stroke: var(--text-secondary); stroke-dasharray: 4 4; stroke-width: 1; }
+.hw-median-label { fill: var(--text-primary); }
+.hw-dot { fill: var(--accent); fill-opacity: 0.55; }
+.hw-dot:hover { fill-opacity: 1; }
+.hw-dot.hw-max { fill-opacity: 1; stroke: var(--text-primary); stroke-width: 1.5; }
+.hw-refill { stroke: var(--text-secondary); stroke-width: 1.5; }
+.hw-note { margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary); }

@@ -1257,6 +1257,84 @@ ${tiles.replace(/^/gm, '        ')}
 </section>`;
 };
 
+/**
+ * Hypernova payout vault section, drawn from payouts-state.json (the indexer's own state).
+ * Three inline SVGs: lifetime cumulative payouts, every payout of the last 30 days by size,
+ * and when payouts happen (UTC weekday x hour). Aggregates only: no recipient addresses.
+ * @returns {string}
+ */
+const HN_VAULT = 'arbitrum:0x920973eebffd3bf7da14dd9fb52bd3bea1664c67';
+const firmHypernovaWalletBlock = () => {
+    let state;
+    try { state = JSON.parse(fs.readFileSync(path.join(__dirname, 'payouts-state.json'), 'utf8')); } catch { return ''; }
+    const w = state?.wallets?.[HN_VAULT];
+    if (!w?.daily || !Array.isArray(w.recent)) return '';
+    const short = (iso) => fmtDate(iso).replace(/, \d{4}$/, '');
+    const int = (n) => Math.round(n).toLocaleString('en-US');
+    const day = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);
+
+    // 1. Cumulative paid out since the first indexed day.
+    const days = Object.keys(w.daily).sort();
+    let run = 0;
+    const cum = days.map((d) => ({ d, v: (run += w.daily[d].payout || 0) }));
+    const W = 600, H = 150, t0 = Date.parse(days[0]), t1 = Date.parse(days[days.length - 1]) || t0 + 1;
+    const cx = (d) => ((Date.parse(d) - t0) / (t1 - t0)) * W, cy = (v) => H - 6 - (v / (run || 1)) * (H - 16);
+    const path1 = cum.map((p, i) => `${i ? 'L' : 'M'}${cx(p.d).toFixed(1)} ${cy(p.v).toFixed(1)}`).join('');
+    const cumSvg = `<svg class="hw-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Cumulative USDC paid from the Hypernova payout vault since ${short(days[0])}">`
+        + `<defs><linearGradient id="hw-g-cum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`
+        + `<path d="${path1}L${W} ${H}L0 ${H}Z" fill="url(#hw-g-cum)"/><path class="hw-line" d="${path1}"/></svg>`;
+
+    // 2. Every payout in the last 30 complete-or-current days: x = time, y = size (log), one dot each.
+    const pays = w.recent.filter((r) => r.kind === 'payout' && r.amount > 0).sort((a, b) => a.ts - b.ts);
+    if (!pays.length) return '';
+    const refills = w.recent.filter((r) => r.kind === 'internalIn');
+    const s0 = pays[0].ts, s1 = pays[pays.length - 1].ts || s0 + 1;
+    const lo = Math.log10(Math.max(1, Math.min(...pays.map((p) => p.amount)))), hi = Math.log10(Math.max(...pays.map((p) => p.amount)));
+    const SW = 600, SH = 220, sx = (ts) => 4 + ((ts - s0) / (s1 - s0)) * (SW - 8);
+    const sy = (a) => SH - 14 - ((Math.log10(Math.max(1, a)) - lo) / (hi - lo || 1)) * (SH - 28);
+    const sorted = pays.map((p) => p.amount).sort((a, b) => a - b), median = sorted[Math.floor(sorted.length / 2)];
+    const biggest = pays.reduce((m, p) => (p.amount > m.amount ? p : m));
+    const grid = [10, 100, 1000, 10000].filter((v) => Math.log10(v) >= lo && Math.log10(v) <= hi)
+        .map((v) => `<line class="hw-grid" x1="0" x2="${SW}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}"/><text class="hw-tick" x="2" y="${(sy(v) - 3).toFixed(1)}">${fmtUsd(v)}</text>`).join('');
+    const dots = pays.map((p) => `<circle class="hw-dot${p === biggest ? ' hw-max' : ''}" cx="${sx(p.ts).toFixed(1)}" cy="${sy(p.amount).toFixed(1)}" r="${p === biggest ? 4.5 : 2.2}"><title>${short(day(p.ts))}: ${fmtUsdExact(p.amount)}</title></circle>`).join('');
+    const refillTicks = refills.filter((r) => r.ts >= s0).map((r) => `<line class="hw-refill" x1="${sx(r.ts).toFixed(1)}" x2="${sx(r.ts).toFixed(1)}" y1="0" y2="8"><title>${short(day(r.ts))}: vault topped up ${fmtUsdExact(r.amount)}</title></line>`).join('');
+    const scatter = `<svg class="hw-chart" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${pays.length} payouts from ${short(day(s0))} to ${short(day(s1))}, by size on a log scale">`
+        + `${grid}<line class="hw-median" x1="0" x2="${SW}" y1="${sy(median).toFixed(1)}" y2="${sy(median).toFixed(1)}"/><text class="hw-tick hw-median-label" x="${SW - 2}" y="${(sy(median) - 4).toFixed(1)}" text-anchor="end">median ${fmtUsdExact(median)}</text>`
+        + `${refillTicks}${dots}</svg>`;
+
+    // 3. When payouts land: UTC weekday x hour, counts.
+    const cells = Array.from({ length: 7 }, () => Array(24).fill(0));
+    for (const p of pays) { const t = new Date(p.ts * 1000); cells[(t.getUTCDay() + 6) % 7][t.getUTCHours()]++; }
+    const cmax = Math.max(...cells.flat(), 1), CW = 20, CH = 16, LX = 30;
+    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const heat = `<svg class="hw-chart hw-heat" viewBox="0 0 ${LX + 24 * CW} ${7 * CH + 16}" role="img" aria-label="Payouts by UTC weekday and hour">`
+        + names.map((n, r) => `<text class="hw-tick" x="0" y="${r * CH + 12}">${n}</text>` + cells[r].map((c, h) => `<rect x="${LX + h * CW + 1}" y="${r * CH + 1}" width="${CW - 2}" height="${CH - 2}" rx="2" fill="var(--accent)" fill-opacity="${(0.06 + 0.94 * c / cmax).toFixed(2)}"><title>${n} ${String(h).padStart(2, '0')}:00 UTC: ${c} payouts</title></rect>`).join('')).join('')
+        + [0, 6, 12, 18].map((h) => `<text class="hw-tick" x="${LX + h * CW}" y="${7 * CH + 13}">${String(h).padStart(2, '0')}h</text>`).join('') + '</svg>';
+
+    const recipients = new Set(pays.map((p) => p.cp)).size;
+    const byWallet = {}; for (const p of pays) byWallet[p.cp] = (byWallet[p.cp] || 0) + p.amount;
+    const shares = Object.values(byWallet).sort((a, b) => b - a), total = shares.reduce((a, b) => a + b, 0);
+    const top10 = shares.slice(0, Math.max(1, Math.round(shares.length / 10))).reduce((a, b) => a + b, 0) / total * 100;
+    const explorer = `https://arbiscan.io/address/${HN_VAULT.split(':')[1]}#tokentxns`;
+    return `<section class="hn-stats hw" aria-label="Hypernova payout vault, onchain">
+    <header class="hn-head"><h3><span class="hn-pulse" aria-hidden="true"></span>Hypernova payout vault, onchain</h3><span class="hn-range">${short(days[0])} – ${short(day(s1))}</span></header>
+    <div class="hw-block">
+        <p class="hw-title"><strong>${fmtUsd(run)}</strong> paid to traders since ${short(days[0])}</p>
+        ${cumSvg}
+    </div>
+    <div class="hw-block">
+        <p class="hw-title">Every payout, ${short(day(s0))} – ${short(day(s1))}: <strong>${int(pays.length)}</strong> transfers to <strong>${int(recipients)}</strong> wallets</p>
+        ${scatter}
+        <p class="hw-note">Each dot is one USDC transfer (log scale). Largest: <strong>${fmtUsdExact(biggest.amount)}</strong> on ${short(day(biggest.ts))}. Ticks along the top mark ${refills.length} top-ups from the reserve wallet. The top 10% of wallets received <strong>${top10.toFixed(0)}%</strong> of the total.</p>
+    </div>
+    <div class="hw-block">
+        <p class="hw-title">When payouts land (UTC)</p>
+        ${heat}
+    </div>
+    <p class="hn-source">Source: USDC transfers out of Hypernova's payout vault on Arbitrum (<a href="${escAttr(explorer)}" target="_blank" rel="noopener noreferrer">Arbiscan</a>), indexed by payouts.js. Last indexed <time datetime="${escAttr(w.lastSuccessAt)}">${fmtDate(String(w.lastSuccessAt).slice(0, 10))}</time>.</p>
+</section>`;
+};
+
 const firmProprBlock = () => {
     const updated = checkFeed(propr, 'Propr stats section', 'propr.json', 'updatedAt', 3, 'propr.js');
     if (!updated) return '';
@@ -1487,6 +1565,7 @@ const buildFirmPages = () => {
             }
             if (f.name === 'Hypernova') {
                 page = inject(page, 'firm-hypernova-stats', firmHypernovaBlock());
+                page = inject(page, 'firm-hypernova-wallet', firmHypernovaWalletBlock());
                 page = inject(page, 'firm-hypernova-lifetime', firmHypernovaLifetimeBlock());
             }
             page = ensureGenMarkerBefore(page, 'firm-footer-extras', '</main>');
