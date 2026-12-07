@@ -1,28 +1,6 @@
 {
-  "updatedAt": "2026-12-05T15:41:53.910Z",
+  "updatedAt": "2026-12-07T19:55:35.590Z",
   "days": [
-    {
-      "date": "2026-11-05",
-      "payoutUsd": 96409.24,
-      "payoutCount": 75,
-      "fundedAumUsd": 12125077.11,
-      "fundedTraders": 144,
-      "signups": 10872,
-      "paidUsers": 1511,
-      "fundedUsers": 466,
-      "revenueUsd": 94610.5
-    },
-    {
-      "date": "2026-11-06",
-      "payoutUsd": 69966.21,
-      "payoutCount": 46,
-      "fundedAumUsd": 10100414.33,
-      "fundedTraders": 125,
-      "signups": 10989,
-      "paidUsers": 1540,
-      "fundedUsers": 474,
-      "revenueUsd": 48170.25
-    },
     {
       "date": "2026-11-07",
       "payoutUsd": 27692.32,
@@ -330,25 +308,47 @@
       "paidUsers": 2050,
       "fundedUsers": 702,
       "revenueUsd": 85872.75
+    },
+    {
+      "date": "2026-12-05",
+      "payoutUsd": 126263.4,
+      "payoutCount": 73,
+      "fundedAumUsd": 13064396.2,
+      "fundedTraders": 180,
+      "signups": 14501,
+      "paidUsers": 2066,
+      "fundedUsers": 712,
+      "revenueUsd": 91123.25
+    },
+    {
+      "date": "2026-12-06",
+      "payoutUsd": 65879.45,
+      "payoutCount": 33,
+      "fundedAumUsd": 12500825.34,
+      "fundedTraders": 173,
+      "signups": 14589,
+      "paidUsers": 2086,
+      "fundedUsers": 714,
+      "revenueUsd": 61369.5
     }
   ],
   "lifetime": {
-    "payoutsUsd": 4475958.88,
-    "revenueUsd": 4677395.03,
-    "signups": 14321,
-    "paidUsers": 2050,
-    "fundedUsers": 702,
-    "payoutRecipients": 482
+    "payoutsUsd": 4668101.73,
+    "revenueUsd": 4829887.78,
+    "signups": 14589,
+    "paidUsers": 2086,
+    "fundedUsers": 714,
+    "payoutRecipients": 488
   },
-  "passRatePct": 21.1,
+  "passRatePct": 21,
   "topMarkets": [
     {
       "symbol": "BTC",
-      "sharePct": 30.6
+      "sharePct": 31.2
     },
     {
       "symbol": "ETH",
-      "sharePct": 17.9
+      "sharePct": 17.7
     },
     {
       "symbol": "XYZ100",
@@ -356,11 +356,11 @@
     },
     {
       "symbol": "GOLD",
-      "sharePct": 10.6
+      "sharePct": 10.4
     },
     {
       "symbol": "CL",
-      "sharePct": 10.1
+      "sharePct": 9.9
     }
   ]
 }
