@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-10T23:15:12.302Z",
+  "generatedAt": "2026-12-11T23:48:34.644Z",
   "firms": {
     "Hypernova": {
       "totals": {
         "paidOut": {
           "24h": 0,
-          "7d": 243099.2,
-          "30d": 1786837.05,
+          "7d": 100067.26,
+          "30d": 1753399.51,
           "lifetime": 4575797.73
         },
         "payoutCount": {
-          "30d": 1611,
+          "30d": 1555,
           "lifetime": 4044
         },
         "uniqueRecipients": {
-          "30d": 272,
+          "30d": 268,
           "lifetime": 574
         },
         "affiliatePaid": {
-          "30d": 64406.47,
+          "30d": 60543.96,
           "lifetime": 210500.07
         },
         "otherOut": {
@@ -44,22 +44,22 @@
           },
           "paidOut": {
             "24h": 0,
-            "7d": 243099.2,
-            "30d": 1786837.05,
+            "7d": 100067.26,
+            "30d": 1753399.51,
             "lifetime": 4575797.73
           },
           "payoutCount": {
-            "30d": 1611,
+            "30d": 1555,
             "lifetime": 4044
           },
           "uniqueRecipients": {
-            "30d": 272,
+            "30d": 268,
             "lifetime": 574
           },
           "tokensPaid30d": [
             "USDC"
           ],
-          "medianPayout30d": 485.94,
+          "medianPayout30d": 504.77,
           "largestPayout30d": {
             "amount": 9000,
             "hash": "0xf5d011e08dd59390368eda4fe8ee91489da4f7c073406c80053e0a44b03e2f90",
@@ -97,7 +97,7 @@
           "balances": {
             "USDC": 368180.22
           },
-          "in30d": 2113800,
+          "in30d": 1350000,
           "out30d": 1863620,
           "spamDropped": 1817,
           "lastSuccessAt": "2026-12-05T15:51:36.565Z",
@@ -132,8 +132,8 @@
           "medianPayout30d": 0,
           "largestPayout30d": null,
           "affiliatePaid": {
-            "30d": 64406.47,
-            "count30d": 600,
+            "30d": 60543.96,
+            "count30d": 575,
             "lifetime": 210500.07
           },
           "otherOut": {
@@ -153,21 +153,21 @@
       ],
       "checks": {
         "selfReport": {
-          "from": "2026-11-10",
-          "to": "2026-12-09",
+          "from": "2026-11-11",
+          "to": "2026-12-10",
           "days": 30,
-          "ours": 1830416.14,
-          "reported": 2150634.06,
-          "diffPct": -14.89,
+          "ours": 1786836.97,
+          "reported": 2176207.16,
+          "diffPct": -17.89,
           "ok": false
         },
         "defillama": {
-          "from": "2026-11-10",
-          "to": "2026-12-09",
+          "from": "2026-11-11",
+          "to": "2026-12-10",
           "days": 30,
-          "ours": 1898164.32,
-          "reported": 2201416,
-          "diffPct": -13.78,
+          "ours": 1851243.51,
+          "reported": 2231826,
+          "diffPct": -17.05,
           "ok": false
         },
         "selfReportSource": "hypernova.json",
@@ -178,20 +178,20 @@
       "totals": {
         "paidOut": {
           "24h": 0,
-          "7d": 90777.03,
-          "30d": 865209.58,
+          "7d": 52478.56,
+          "30d": 818410.7,
           "lifetime": 4713019.39
         },
         "payoutCount": {
-          "30d": 1324,
+          "30d": 1265,
           "lifetime": 8063
         },
         "uniqueRecipients": {
-          "30d": 344,
+          "30d": 333,
           "lifetime": 1257
         },
         "affiliatePaid": {
-          "30d": 5001.5,
+          "30d": 558.13,
           "lifetime": 478807.74
         },
         "otherOut": {
@@ -215,30 +215,30 @@
           "balances": null,
           "paidOut": {
             "24h": 0,
-            "7d": 90777.03,
-            "30d": 865209.58,
+            "7d": 52478.56,
+            "30d": 818410.7,
             "lifetime": 4713019.39
           },
           "payoutCount": {
-            "30d": 1324,
+            "30d": 1265,
             "lifetime": 8063
           },
           "uniqueRecipients": {
-            "30d": 344,
+            "30d": 333,
             "lifetime": 1257
           },
           "tokensPaid30d": [
             "USDC"
           ],
-          "medianPayout30d": 292.56,
+          "medianPayout30d": 290.95,
           "largestPayout30d": {
             "amount": 10611.24,
             "hash": "0x74afef06c5e7d3ccb030ef77bc39a96e4225fa29e2921eeda7515bfe6b674945",
             "date": "2026-12-01"
           },
           "affiliatePaid": {
-            "30d": 5001.5,
-            "count30d": 35,
+            "30d": 558.13,
+            "count30d": 7,
             "lifetime": 478807.74
           },
           "otherOut": {
@@ -268,8 +268,8 @@
           "balances": {
             "USDC": 26501.97
           },
-          "in30d": 986521.86,
-          "out30d": 960209.58,
+          "in30d": 911026.09,
+          "out30d": 908410.7,
           "spamDropped": 147,
           "lastSuccessAt": "2026-12-05T15:51:36.565Z",
           "error": "ETHERSCAN_API_KEY is not set"
@@ -277,21 +277,21 @@
       ],
       "checks": {
         "selfReport": {
-          "from": "2026-11-10",
-          "to": "2026-12-09",
+          "from": "2026-11-11",
+          "to": "2026-12-10",
           "days": 30,
-          "ours": 916050.13,
-          "reported": 1075970.03,
-          "diffPct": -14.86,
+          "ours": 870211.28,
+          "reported": 1077450.69,
+          "diffPct": -19.23,
           "ok": false
         },
         "defillama": {
-          "from": "2026-11-10",
-          "to": "2026-12-09",
+          "from": "2026-11-11",
+          "to": "2026-12-10",
           "days": 30,
-          "ours": 916050.13,
-          "reported": 1071235,
-          "diffPct": -14.49,
+          "ours": 870211.28,
+          "reported": 1068792,
+          "diffPct": -18.58,
           "ok": false
         },
         "selfReportSource": "propr.json",
@@ -306,18 +306,18 @@
     "Bungee Funded Perps": {
       "totals": {
         "paidOut": {
-          "24h": 26945.85,
-          "7d": 190483.03,
-          "30d": 553065.28,
-          "lifetime": 880884.24
+          "24h": 13491.63,
+          "7d": 185415.1,
+          "30d": 550045.12,
+          "lifetime": 894375.88
         },
         "payoutCount": {
-          "30d": 694,
-          "lifetime": 1187
+          "30d": 689,
+          "lifetime": 1225
         },
         "uniqueRecipients": {
-          "30d": 152,
-          "lifetime": 245
+          "30d": 149,
+          "lifetime": 249
         },
         "affiliatePaid": {
           "30d": 0,
@@ -327,8 +327,8 @@
           "30d": 0,
           "lifetime": 0
         },
-        "reserves": 14561.59,
-        "lastPayout": "2026-12-10T22:15:47.000Z"
+        "reserves": 1069.96,
+        "lastPayout": "2026-12-11T20:30:47.000Z"
       },
       "wallets": [
         {
@@ -342,27 +342,27 @@
             "USDC"
           ],
           "balances": {
-            "USDC": 14561.59
+            "USDC": 1069.96
           },
           "show": false,
           "paidOut": {
-            "24h": 26945.85,
-            "7d": 190483.03,
-            "30d": 553065.28,
-            "lifetime": 880884.24
+            "24h": 13491.63,
+            "7d": 185415.1,
+            "30d": 550045.12,
+            "lifetime": 894375.88
           },
           "payoutCount": {
-            "30d": 694,
-            "lifetime": 1187
+            "30d": 689,
+            "lifetime": 1225
           },
           "uniqueRecipients": {
-            "30d": 152,
-            "lifetime": 245
+            "30d": 149,
+            "lifetime": 249
           },
           "tokensPaid30d": [
             "USDC"
           ],
-          "medianPayout30d": 170.14,
+          "medianPayout30d": 166.13,
           "largestPayout30d": {
             "amount": 30000,
             "hash": "0x5351ea35a6fb1463daa6c7ed57a4516a5d85110d5754896ccc2ad33fb85a1262",
@@ -378,12 +378,12 @@
             "count30d": 0,
             "lifetime": 0
           },
-          "fundedIn30d": 555983.4,
+          "fundedIn30d": 529921.97,
           "internalOut30d": 0,
           "firstActivity": "2026-10-18",
-          "lastPayout": "2026-12-10T22:15:47.000Z",
-          "spamDropped": 1618,
-          "lastSuccessAt": "2026-12-10T23:15:12.302Z",
+          "lastPayout": "2026-12-11T20:30:47.000Z",
+          "spamDropped": 1682,
+          "lastSuccessAt": "2026-12-11T23:48:34.644Z",
           "error": null,
           "historyLimited": true
         }
@@ -393,20 +393,20 @@
       "totals": {
         "paidOut": {
           "24h": 0,
-          "7d": 6584.89,
-          "30d": 57320.86,
+          "7d": 2222.59,
+          "30d": 57178.32,
           "lifetime": 113143.8
         },
         "payoutCount": {
-          "30d": 96,
+          "30d": 94,
           "lifetime": 250
         },
         "uniqueRecipients": {
-          "30d": 43,
+          "30d": 41,
           "lifetime": 80
         },
         "affiliatePaid": {
-          "30d": 3562.12,
+          "30d": 3543.58,
           "lifetime": 7796.44
         },
         "otherOut": {
@@ -432,30 +432,30 @@
           },
           "paidOut": {
             "24h": 0,
-            "7d": 6584.89,
-            "30d": 57320.86,
+            "7d": 2222.59,
+            "30d": 57178.32,
             "lifetime": 113143.8
           },
           "payoutCount": {
-            "30d": 96,
+            "30d": 94,
             "lifetime": 250
           },
           "uniqueRecipients": {
-            "30d": 43,
+            "30d": 41,
             "lifetime": 80
           },
           "tokensPaid30d": [
             "USDC"
           ],
-          "medianPayout30d": 197.12,
+          "medianPayout30d": 200.09,
           "largestPayout30d": {
             "amount": 6057.34,
             "hash": "0xc31f36cf526f97a6a44eaf184d6bf1e0003e73aeb034e0155e4ac86f8d710752",
             "date": "2026-12-03"
           },
           "affiliatePaid": {
-            "30d": 3562.12,
-            "count30d": 47,
+            "30d": 3543.58,
+            "count30d": 43,
             "lifetime": 7796.44
           },
           "otherOut": {
@@ -463,8 +463,8 @@
             "count30d": 0,
             "lifetime": 0
           },
-          "fundedIn30d": 180868.02,
-          "internalOut30d": 10822.78,
+          "fundedIn30d": 180822.43,
+          "internalOut30d": 10805.68,
           "firstActivity": "2026-10-05",
           "lastPayout": "2026-12-05T15:31:35.000Z",
           "spamDropped": 0,
@@ -478,16 +478,16 @@
       "totals": {
         "paidOut": {
           "24h": 0,
-          "7d": 30039.77,
-          "30d": 254742.71,
+          "7d": 14116.58,
+          "30d": 248621.69,
           "lifetime": 976986.86
         },
         "payoutCount": {
-          "30d": 366,
+          "30d": 350,
           "lifetime": 1206
         },
         "uniqueRecipients": {
-          "30d": 248,
+          "30d": 241,
           "lifetime": 539
         },
         "affiliatePaid": {
@@ -516,23 +516,23 @@
           "balances": null,
           "paidOut": {
             "24h": 0,
-            "7d": 30039.77,
-            "30d": 254742.71,
+            "7d": 14116.58,
+            "30d": 248621.69,
             "lifetime": 976986.86
           },
           "payoutCount": {
-            "30d": 366,
+            "30d": 350,
             "lifetime": 1206
           },
           "uniqueRecipients": {
-            "30d": 248,
+            "30d": 241,
             "lifetime": 539
           },
           "tokensPaid30d": [
             "USDC",
             "USDT"
           ],
-          "medianPayout30d": 300.33,
+          "medianPayout30d": 305.22,
           "largestPayout30d": {
             "amount": 7500,
             "hash": "2PfRHhSVzDtMabbHgvoVeSaxHo8YPzR6Xr6QzXaauhDTQSZ3CxNbegCWHDnNELvV6NDAPNvn62LKBFGT5Pyj1gLa",
